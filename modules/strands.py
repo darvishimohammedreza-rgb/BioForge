@@ -1,6 +1,18 @@
+
 def Complementary_String_Generator(Sequence):
 
-    Complement = ""
+    if not isinstance(Sequence, str):
+        return None
+
+    Sequence = Sequence.strip().upper().replace(" ", "")
+
+    if not Sequence:
+        return None
+
+    Valid_Bases = {"A", "T", "C", "G"}
+
+    if not set(Sequence).issubset(Valid_Bases):
+        return None
 
     Base_Pairs = {
         "A": "T",
@@ -8,6 +20,7 @@ def Complementary_String_Generator(Sequence):
         "C": "G",
         "G": "C"
     }
+    Complement = ""
 
     for Base in Sequence:
         Complement += Base_Pairs[Base]
@@ -16,5 +29,6 @@ def Complementary_String_Generator(Sequence):
 
     return {
         "forward": Sequence,
+        "complement": Complement,
         "reverse_complement": Reverse_Complement
     }
