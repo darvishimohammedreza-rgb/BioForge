@@ -1,0 +1,101 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="Module 5" id="filter-annotator">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="968" pageHeight="1156" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="meta" value="BIOFORGE    /    MODULE 5" vertex="1" parent="1" style="text;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#007568;spacing=0;">
+          <mxGeometry as="geometry" x="48" y="22" width="670" height="26" />
+        </mxCell>
+        <mxCell id="title" value="Protein filtering and annotation" vertex="1" parent="1" style="text;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=34;fontStyle=1;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#162E45;spacing=0;">
+          <mxGeometry as="geometry" x="48" y="52" width="865" height="48" />
+        </mxCell>
+        <mxCell id="entry" value="filter_proteins(proteins)" vertex="1" parent="1" style="rounded=1;arcSize=100;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Courier New;fontSize=21;fontStyle=1;fillColor=#162E45;strokeColor=#162E45;strokeWidth=2;fontColor=#FFFFFF;spacing=0;">
+          <mxGeometry as="geometry" x="188" y="132" width="400" height="58" />
+        </mxCell>
+        <mxCell id="initialize" value="valid_proteins = []&#10;counter = 1" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Courier New;fontSize=20;fontStyle=0;fillColor=#F4F7FA;strokeColor=#758DA2;strokeWidth=2;fontColor=#162E45;spacing=0;">
+          <mxGeometry as="geometry" x="218" y="228" width="340" height="86" />
+        </mxCell>
+        <mxCell id="check" value="More proteins&#10;to process?" vertex="1" parent="1" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontStyle=1;fillColor=#EAF3FF;strokeColor=#225C9B;strokeWidth=2;fontColor=#162E45;spacing=0;">
+          <mxGeometry as="geometry" x="210" y="360" width="356" height="148" />
+        </mxCell>
+        <mxCell id="return" value="Return valid_proteins" vertex="1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=22;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontStyle=1;fillColor=#E5F7F1;strokeColor=#007568;strokeWidth=2;fontColor=#162E45;spacing=0;">
+          <mxGeometry as="geometry" x="644" y="400" width="292" height="68" />
+        </mxCell>
+        <mxCell id="end" value="End" vertex="1" parent="1" style="rounded=1;arcSize=100;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontStyle=1;fillColor=#162E45;strokeColor=#162E45;strokeWidth=2;fontColor=#FFFFFF;spacing=0;">
+          <mxGeometry as="geometry" x="714" y="520" width="152" height="52" />
+        </mxCell>
+        <mxCell id="consume" value="Read the next protein" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontStyle=1;fillColor=#F4F7FA;strokeColor=#758DA2;strokeWidth=2;fontColor=#162E45;spacing=0;">
+          <mxGeometry as="geometry" x="218" y="556" width="340" height="60" />
+        </mxCell>
+        <mxCell id="filter" value="length ≥ 4&#10;and 500 ≤ mw ≤ 200000?" vertex="1" parent="1" style="rhombus;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontStyle=1;fillColor=#EAF3FF;strokeColor=#225C9B;strokeWidth=2;fontColor=#162E45;spacing=0;">
+          <mxGeometry as="geometry" x="165" y="660" width="446" height="172" />
+        </mxCell>
+        <mxCell id="assign" value="protein[&quot;protein_id&quot;] = f&quot;BFG_{counter:03d}&quot;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Courier New;fontSize=19;fontStyle=0;fillColor=#E5F7F1;strokeColor=#007568;strokeWidth=2;fontColor=#162E45;spacing=0;">
+          <mxGeometry as="geometry" x="110" y="878" width="556" height="60" />
+        </mxCell>
+        <mxCell id="append" value="valid_proteins.append(protein)" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Courier New;fontSize=19;fontStyle=0;fillColor=#E5F7F1;strokeColor=#007568;strokeWidth=2;fontColor=#162E45;spacing=0;">
+          <mxGeometry as="geometry" x="154" y="972" width="468" height="60" />
+        </mxCell>
+        <mxCell id="count" value="counter += 1" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Courier New;fontSize=19;fontStyle=0;fillColor=#E5F7F1;strokeColor=#007568;strokeWidth=2;fontColor=#162E45;spacing=0;">
+          <mxGeometry as="geometry" x="252" y="1062" width="272" height="48" />
+        </mxCell>
+        <mxCell id="enter" edge="1" parent="1" source="entry" target="initialize" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#405870;strokeWidth=2;endSize=9;rounded=0;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="first" edge="1" parent="1" source="initialize" target="check" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#405870;strokeWidth=2;endSize=9;rounded=0;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="exit" edge="1" parent="1" source="check" target="return" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#405870;strokeWidth=2;endSize=9;rounded=0;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.03767;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="finish" edge="1" parent="1" source="return" target="end" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#405870;strokeWidth=2;endSize=9;rounded=0;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="more" edge="1" parent="1" source="check" target="consume" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#405870;strokeWidth=2;endSize=9;rounded=0;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="read" edge="1" parent="1" source="consume" target="filter" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#405870;strokeWidth=2;endSize=9;rounded=0;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="skip" edge="1" parent="1" source="filter" target="check" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#405870;strokeWidth=2;endSize=9;rounded=0;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="108" y="746" />
+              <mxPoint x="108" y="434" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="valid" edge="1" parent="1" source="filter" target="assign" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#007568;strokeWidth=2;endSize=9;rounded=0;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="record" edge="1" parent="1" source="assign" target="append" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#007568;strokeWidth=2;endSize=9;rounded=0;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="advance" edge="1" parent="1" source="append" target="count" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#007568;strokeWidth=2;endSize=9;rounded=0;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="repeat" edge="1" parent="1" source="count" target="check" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#007568;strokeWidth=2;endSize=9;rounded=0;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.25;entryY=0.25;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="48" y="1086" />
+              <mxPoint x="48" y="397" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="done-label" value="No" vertex="1" parent="1" style="text;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#405870;spacing=0;">
+          <mxGeometry as="geometry" x="582" y="399" width="48" height="28" />
+        </mxCell>
+        <mxCell id="next-label" value="Yes" vertex="1" parent="1" style="text;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#007568;spacing=0;">
+          <mxGeometry as="geometry" x="396" y="517" width="48" height="28" />
+        </mxCell>
+        <mxCell id="invalid-label" value="No" vertex="1" parent="1" style="text;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#405870;spacing=0;">
+          <mxGeometry as="geometry" x="112" y="711" width="48" height="28" />
+        </mxCell>
+        <mxCell id="valid-label" value="Yes" vertex="1" parent="1" style="text;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#007568;spacing=0;">
+          <mxGeometry as="geometry" x="396" y="840" width="48" height="28" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
