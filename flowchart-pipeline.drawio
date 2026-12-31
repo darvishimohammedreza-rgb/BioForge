@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Pipeline" id="bioforge-pipeline">
+    <mxGraphModel dx="850" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="BioForge - Pipeline Flowchart" style="text;html=1;align=center;verticalAlign=middle;fontSize=27;fontStyle=1;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="25" y="15" width="800" height="40" />
+        </mxCell>
+        <mxCell id="start" value="&lt;b&gt;Start&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e5e7eb;strokeColor=#374151;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="76" width="200" height="46" />
+        </mxCell>
+        <mxCell id="input" value="&lt;b&gt;Receive FASTA input&lt;/b&gt;" style="shape=parallelogram;perimeter=parallelogramPerimeter;size=0.06;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#374151;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="120" y="150" width="380" height="60" />
+        </mxCell>
+        <mxCell id="parse" value="&lt;b&gt;1. Parser &amp;amp; Validator&lt;/b&gt;&lt;br&gt;Clean and validate FASTA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaf2fb;strokeColor=#42658b;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="120" y="238" width="380" height="70" />
+        </mxCell>
+        <mxCell id="valid" value="&lt;b&gt;Valid input?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff3db;strokeColor=#8c6c34;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="200" y="336" width="220" height="104" />
+        </mxCell>
+        <mxCell id="invalid" value="&lt;b&gt;Print: Invalid FASTA input.&lt;/b&gt;" style="shape=parallelogram;perimeter=parallelogramPerimeter;size=0.06;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#374151;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="505" y="356" width="310" height="64" />
+        </mxCell>
+        <mxCell id="strands" value="&lt;b&gt;2. Complementary String Generator&lt;/b&gt;&lt;br&gt;Generate forward and reverse complement" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaf2fb;strokeColor=#42658b;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="120" y="480" width="380" height="70" />
+        </mxCell>
+        <mxCell id="orf" value="&lt;b&gt;3. ORF Finder &amp;amp; Translator&lt;/b&gt;&lt;br&gt;Find ORFs in both strands" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaf2fb;strokeColor=#42658b;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="120" y="574" width="380" height="70" />
+        </mxCell>
+        <mxCell id="weight" value="&lt;b&gt;4. Molecular Weight Calculator&lt;/b&gt;&lt;br&gt;Calculate length and molecular weight" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaf2fb;strokeColor=#42658b;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="120" y="668" width="380" height="70" />
+        </mxCell>
+        <mxCell id="filter" value="&lt;b&gt;5. Filter &amp;amp; Annotator&lt;/b&gt;&lt;br&gt;Filter proteins and assign IDs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaf2fb;strokeColor=#42658b;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="120" y="762" width="380" height="70" />
+        </mxCell>
+        <mxCell id="report" value="&lt;b&gt;6. Report Generator&lt;/b&gt;&lt;br&gt;Build report or empty-result message" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaf2fb;strokeColor=#42658b;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="120" y="856" width="380" height="70" />
+        </mxCell>
+        <mxCell id="print" value="&lt;b&gt;Print final report&lt;/b&gt;" style="shape=parallelogram;perimeter=parallelogramPerimeter;size=0.06;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#374151;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="120" y="954" width="380" height="60" />
+        </mxCell>
+        <mxCell id="end" value="&lt;b&gt;End&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e5e7eb;strokeColor=#374151;strokeWidth=1.6;fontSize=16;fontColor=#1f2937;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="1060" width="200" height="46" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="start" target="input">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="input" target="parse">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="parse" target="valid">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="valid" target="strands">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="valid" target="invalid">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="strands" target="orf">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="orf" target="weight">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="weight" target="filter">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="filter" target="report">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="report" target="print">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="print" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=1.8;fontSize=16;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="invalid" target="end">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="660" y="1083" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
