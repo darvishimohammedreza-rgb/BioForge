@@ -39,4 +39,4 @@ BFG_001 | 5 | 0.55 | forward
 ## Flowcharts
 
 - [Program flowchart](flowchart-pipeline.png)
-- [ORF flowchart](flowchart-orf.png)
+- [ORF flowchart](flowcharts/flowchart-orf.png)
