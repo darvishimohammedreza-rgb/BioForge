@@ -10,7 +10,7 @@ def report(filters):
 
     
     for p in x:
-        mwk=f"{p["mw"]/1000:.2f}"
+        mwk=f"{p['mw']/1000:.2f}"
         line = f"{p['protein_id']} | {p['length']} | {mwk} | {p['strand']}"
         reshte += "\n" + line
 
