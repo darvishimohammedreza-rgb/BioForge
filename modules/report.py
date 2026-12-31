@@ -15,5 +15,3 @@ def report(filters):
         reshte += "\n" + line
 
     return reshte
-print(report([{'protein_id': 'BFG_001', 'length': 5, 'mw': 552.69,
-'strand': 'forward'}]))
