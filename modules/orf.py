@@ -1,5 +1,5 @@
 
-CODON_TABLE = {
+CODON_MAP = {
     "UUU": "F", "UUC": "F",
     "UUA": "L", "UUG": "L",
     "UCU": "S", "UCC": "S", "UCA": "S", "UCG": "S",
@@ -31,12 +31,13 @@ CODON_TABLE = {
 STOP_CODONS = {"UAA", "UAG", "UGA"}
 
 
-def find_orfs(forward, reverse_complement):
+def find_orfs(strands_dict, codon_map=CODON_MAP):
+
     result = []
 
     strands = [
-        (forward, "forward"),
-        (reverse_complement, "reverse_complement")
+        (strands_dict["forward"], "forward"),
+        (strands_dict["reverse_complement"], "reverse_complement")
     ]
 
     for dna, strand_name in strands:
@@ -50,37 +51,46 @@ def find_orfs(forward, reverse_complement):
             continue
 
         for frame in range(3):
+
             i = frame
 
             while i + 2 < len(rna):
+
                 codon = rna[i:i + 3]
 
                 if codon == "AUG":
+
                     j = i + 3
+                    stop_found = False
 
                     while j + 2 < len(rna):
+
                         stop_codon = rna[j:j + 3]
 
                         if stop_codon in STOP_CODONS:
-                            protein = ""
 
-                            for k in range(i, j, 3):
-                                current_codon = rna[k:k + 3]
-                                protein += CODON_TABLE[current_codon]
-
-                            result.append({
-                                "sequence": protein,
-                                "strand": strand_name,
-                                "start_pos": i
-                            })
-
+                            stop_found = True
                             break
 
                         j += 3
 
-                    if j + 2 < len(rna) and rna[j:j + 3] in STOP_CODONS:
+                    if stop_found:
+
+                        protein = ""
+
+                        for k in range(i, j, 3):
+
+                            current_codon = rna[k:k + 3]
+                            protein += codon_map[current_codon]
+
+                        result.append({
+                            "sequence": protein,
+                            "strand": strand_name,
+                            "start_pos": i
+                        })
+
                         i = j
 
                 i += 3
- 
+
     return result
