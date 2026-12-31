@@ -9,26 +9,26 @@ def Complementary_String_Generator(Sequence):
     if not Sequence:
         return None
 
-    Valid_Bases = {"A", "T", "C", "G"}
-
-    if not set(Sequence).issubset(Valid_Bases):
+    if any(base not in "ATCG" for base in Sequence):
         return None
 
-    Base_Pairs = {
+    Complement_Table = {
         "A": "T",
         "T": "A",
         "C": "G",
         "G": "C"
     }
+
     Complement = ""
 
-    for Base in Sequence:
-        Complement += Base_Pairs[Base]
+    for base in Sequence:
+        Complement += Complement_Table[base]
 
+    
     Reverse_Complement = Complement[::-1]
 
+    
     return {
         "forward": Sequence,
-        "complement": Complement,
         "reverse_complement": Reverse_Complement
     }
