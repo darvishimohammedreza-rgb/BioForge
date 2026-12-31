@@ -1,16 +1,23 @@
 from modules.parser import Parser_Validator
 from modules.strands import Complementary_String_Generator
-from modules.filter_annotator import filter_proteins
+from modules.orf import find_orfs
 from modules.weight import calculate_weights
+from modules.filter_annotator import filter_proteins
 from modules.report import report
 
-Fasta = ">Gene_01\nATGC"
+Fasta = ">demo\nAGCT NNN ATGAAA GCATTTGGGTAG GTC"
 
-Parsed_Data = Parser_Validator(Fasta)
+parsed_data = Parser_Validator(Fasta)
 
-if Parsed_Data is not None:
-    Strand_Data = Complementary_String_Generator(Parsed_Data["sequence"])
-    print(Strand_Data)
+if parsed_data is None:
+    print("Invalid FASTA input.")
+else:
+    strands = Complementary_String_Generator(parsed_data["sequence"])
 
-    Protein_Data = filter_proteins(Strand_Data["forward"])
-    print(Protein_Data)
+    if strands is None:
+        print("Invalid DNA sequence.")
+    else:
+        orfs = find_orfs(strands)
+        weighted = calculate_weights(orfs)
+        filtered = filter_proteins(weighted)
+        print(report(filtered))
