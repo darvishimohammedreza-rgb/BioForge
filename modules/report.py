@@ -6,7 +6,7 @@ def report(filters):
         return "No valid proteins found."
     
     x=sorted(filters,key=getmw,reverse=True)
-    reshte=f"======= BioForge Analysis Report ======={"\n"}ID | Length | MW (kDa) | Strand"
+    reshte="======= BioForge Analysis Report =======\nID | Length | MW (kDa) | Strand"
 
     
     for p in x:
