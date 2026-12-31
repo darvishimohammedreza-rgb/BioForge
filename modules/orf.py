@@ -89,7 +89,7 @@ def find_orfs(strands_dict, codon_map=CODON_MAP):
                             "start_pos": i
                         })
 
-                        i = j
+                       
 
                 i += 3
 
