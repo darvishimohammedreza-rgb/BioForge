@@ -82,5 +82,5 @@ def find_orfs(forward, reverse_complement):
                         i = j
 
                 i += 3
-
+ 
     return result
