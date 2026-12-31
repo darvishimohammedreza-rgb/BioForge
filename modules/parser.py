@@ -1,26 +1,32 @@
+
 def Parser_Validator(Fasta):
-    if not isinstance(Fasta,str) or not Fasta or not Fasta.startswith(">"):
+    if not isinstance(Fasta, str) or not Fasta.strip():
         return None
-    Fasta=Fasta.upper()
-    Fasta=Fasta.strip()
-    Fasta=Fasta.replace(" ","")
+
+    Fasta = Fasta.strip()
     lines = Fasta.splitlines()
-    if len(lines) < 2 :
+
+    if not lines[0].startswith(">"):
         return None
-    ID=lines[0][1:].strip()
-    Sequence = lines[1]
+
+    ID = lines[0][1:].strip()
 
     if not ID:
         return None
-    Sequence=Sequence.replace(" ","")
-    New_Sequence=""
+
+    Sequence = "".join(lines[1:]).upper()
+    Sequence = Sequence.replace(" ", "")
+
+    New_Sequence = ""
+
     for i in Sequence:
         if i == "A" or i == "T" or i == "C" or i == "G":
-            New_Sequence+=i
+            New_Sequence += i
+
     if not New_Sequence:
         return None
-    else:
-        return {
+
+    return {
         "id": ID,
         "sequence": New_Sequence
-        }
+    }
