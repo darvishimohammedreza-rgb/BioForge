@@ -1,5 +1,3 @@
-
-
 from modules.parser import Parser_Validator
 from modules.strands import Complementary_String_Generator
 from modules.filter_annotator import filter_proteins
@@ -12,3 +10,5 @@ if Parsed_Data is not None:
     Strand_Data = Complementary_String_Generator(Parsed_Data["sequence"])
     print(Strand_Data)
 
+    Protein_Data = filter_proteins(Strand_Data["forward"])
+    print(Protein_Data)
